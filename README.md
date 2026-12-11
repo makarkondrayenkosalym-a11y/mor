@@ -1,18 +1,24 @@
 # МОР (Mor)
 
-Minecraft 1.20.1 Forge horror companion mod.
+Relationship-driven horror companion mod for Minecraft 1.20.1 Forge.
 
-## Target environment
+## Target
 - Minecraft 1.20.1
 - Forge 47.2.0
 - Java 17
 
-## First prototype
-- Companion with persistent relationship score (0–100).
-- Damage and helpful interactions affect trust.
-- V opens relationship/status; C is reserved for commands.
-- Follow/wait behavior and contextual dialogue.
-- Low-trust stages: temporary departure, distant sightings, stalking, hostile pursuit.
-- Server-authoritative multiplayer and synchronized client state.
+## Current prototype
+- Server-side registered companion entity.
+- First interaction binds the companion to the player.
+- Right-clicking again raises trust slightly and displays its current range.
+- Hitting the companion lowers trust; very low trust temporarily suspends following.
+- Owner UUID, trust and temporary departure timer are saved in entity NBT.
+- `/mor summon` creates a companion; `/mor help` shows the command.
+- Basic placeholder appearance currently reuses the vanilla zombie renderer.
 
-First milestone prioritizes a stable, testable foundation; placeholder visuals and limited dialogue are intentional until behavior and networking are verified.
+## Build
+Run `gradle build` with Java 17. The output JAR is in `build/libs/`.
+GitHub Actions builds on pushes and pull requests and uploads the JAR as a workflow artifact.
+
+## Important prototype limits
+This is an early gameplay foundation, not the finished horror experience. The V relationship screen, C radial command menu, custom Steve-like model/skin, richer dialogue, multiplayer relationship rules for shared companions, stalking appearances and chase events are not implemented yet. They are intentionally staged after the first compile-and-test pass.
